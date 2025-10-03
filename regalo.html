@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>¿Quieres ser mi novio oficialmente OTRA VEZ ?</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url('https://wallpapers.com/images/featured/bts-bt21-dwgmi4hhz9xxcl52.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin: 20px;
+      color: #00bfff;
+      text-shadow: 0 0 15px #00e5ff, 0 0 25px #00e5ff;
+      animation: glowText 2s ease-in-out infinite alternate;
+      user-select: none;
+    }
+
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px #00cfff; }
+      to { text-shadow: 0 0 25px #00e5ff, 0 0 40px #00e5ff; }
+    }
+
+    canvas {
+      background: rgba(0,0,0,0.3);
+      display: block;
+      margin: 0 auto;
+      border: 3px solid #00bfff;
+      box-shadow: 0 0 20px #00e5ff;
+    }
+
+    #gameContainer {
+      display: none;
+    }
+
+    #gokuContainer {
+      display: none;
+      margin-top: 20px;
+      position: relative;
+      animation: fadeInScale 1s ease-out forwards;
+      text-align: center;
+    }
+
+    @keyframes fadeInScale {
+      0% { opacity: 0; transform: scale(0.7); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    #finalText {
+      font-size: 4em;
+      font-weight: bold;
+      color: black;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 10px white;
+    }
+
+    .fire {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(0,191,255,0.8), transparent 70%);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+      margin: 0 auto;
+      position: relative;
+      top: -80px;
+      z-index: 0;
+      filter: drop-shadow(0 0 20px #00cfff);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.7; }
+    }
+
+    #gokuImg {
+      width: 500px;
+      z-index: 1;
+      position: relative;
+      top: -150px;
+      filter: drop-shadow(0 0 30px #00bfff);
+    }
+
+    #flower {
+      width: 200px;
+      position: absolute;
+      top: -50px;
+      right: 20%;
+      animation: float 3s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 10px #00bfff);
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+
+    #confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #00bfff;
+      border-radius: 2px;
+      opacity: 0.9;
+      animation-name: confettiFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      filter: drop-shadow(0 0 4px #00e5ff);
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .dragon-ball-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+      width: 100px;
+      transition: transform 0.3s ease;
+    }
+
+    .dragon-ball-btn img {
+      width: 100px;
+      filter: drop-shadow(0 0 4px #00bfff);
+    }
+
+    .dragon-ball-btn:hover {
+      transform: scale(1.1);
+    }
+
+    #yesBtn {
+      left: 45%;
+      top: 80%;
+      z-index: 10;
+    }
+
+    #noBtn {
+      top: 60%;
+      left: 30%;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <h1>¿Quieres ser mi novio oficialmente OTRA VEZ ?</h1>
+
+  <button class="dragon-ball-btn" id="yesBtn">
+    <img src="https://cdn-icons-png.flaticon.com/512/8437/8437920.png" alt="Sí" />
+  </button>
+
+  <button class="dragon-ball-btn" id="noBtn">
+    <img src="https://cdn-icons-png.flaticon.com/512/6997/6997019.png" alt="No" />
+  </button>
+
+  <div id="gameContainer">
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+  </div>
+
+  <div id="gokuContainer">
+    <div id="finalText">🎉 ENHORABUENA HAS DICHO QUE SIIII 🎉</div>
+    <div class="fire"></div>
+    <img id="gokuImg" src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyYzhjdXo0OTJrZ3FoYXQ0cDFpbzh3anFtb3gxbWZhdmdoc3d3djcydiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/CY3A9zOlZR8uhFbeok/giphy.gif" alt="Goku transformándose" />
+    <img id="flower" src="https://usagif.com/wp-content/uploads/gif/2020-flowers-15.gif" alt="Flor animada" />
+  </div>
+
+  <div id="confetti-container"></div>
+
+  <audio id="celebration-sound" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" preload="auto"></audio>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const gameContainer = document.getElementById('gameContainer');
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const gokuContainer = document.getElementById('gokuContainer');
+    const confettiContainer = document.getElementById('confetti-container');
+    const sound = document.getElementById('celebration-sound');
+
+    let frog = { x: 50, y: 350, size: 40, dy: 0, jumpPower: -12, grounded: true };
+    let gravity = 0.6;
+    let goal = { x: 750, y: 300, size: 50 };
+    let obstacles = [
+      {x:200, y:330, w:50, h:70},
+      {x:350, y:300, w:50, h:100},
+      {x:500, y:330, w:50, h:70},
+      {x:650, y:250, w:50, h:150}
+    ];
+    let keys = {};
+    let gameWon = false;
+
+    function drawFrog() {
+      ctx.fillStyle = "green";
+      ctx.beginPath();
+      ctx.arc(frog.x, frog.y, frog.size/2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawGoal() {
+      let img = new Image();
+      img.src = "https://cdn-icons-png.flaticon.com/512/8437/8437920.png";
+      ctx.drawImage(img, goal.x, goal.y, goal.size, goal.size);
+    }
+
+    function drawObstacles() {
+      ctx.fillStyle = "red";
+      obstacles.forEach(obs => {
+        ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+      });
+    }
+
+    function update() {
+      if (gameWon) return;
+
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      frog.dy += gravity;
+      frog.y += frog.dy;
+
+      if (frog.y + frog.size/2 > 380) {
+        frog.y = 380 - frog.size/2;
+        frog.dy = 0;
+        frog.grounded = true;
+      }
+
+      if (keys["ArrowLeft"]) frog.x -= 5;
+      if (keys["ArrowRight"]) frog.x += 5;
+      if (keys["ArrowUp"] && frog.grounded) {
+        frog.dy = frog.jumpPower;
+        frog.grounded = false;
+      }
+
+      drawFrog();
+      drawGoal();
+      drawObstacles();
+
+      // Check collision with goal
+      if (frog.x + frog.size/2 > goal.x &&
+          frog.x - frog.size/2 < goal.x + goal.size &&
+          frog.y + frog.size/2 > goal.y &&
+          frog.y - frog.size/2 < goal.y + goal.size) {
+        winGame();
+      }
+
+      // Collision with obstacles
+      obstacles.forEach(obs => {
+        if (frog.x + frog.size/2 > obs.x &&
+            frog.x - frog.size/2 < obs.x + obs.w &&
+            frog.y + frog.size/2 > obs.y &&
+            frog.y - frog.size/2 < obs.y + obs.h) {
+          resetGame();
+        }
+      });
+
+      requestAnimationFrame(update);
+    }
+
+    function resetGame() {
+      frog.x = 50;
+      frog.y = 350;
+      frog.dy = 0;
+    }
+
+    function winGame() {
+      gameWon = true;
+      canvas.style.display = "none";
+      gokuContainer.style.display = "block";
+      sound.play();
+      launchConfetti();
+    }
+
+    document.addEventListener("keydown", (e) => { keys[e.key] = true; });
+    document.addEventListener("keyup", (e) => { keys[e.key] = false; });
+
+    yesBtn.addEventListener('click', () => {
+      yesBtn.style.display = 'none';
+      noBtn.style.display = 'none';
+      gameContainer.style.display = 'block';
+      update();
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    function launchConfetti() {
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+        confetti.style.backgroundColor = randomBlue();
+        confetti.style.top = '-10px';
+        confettiContainer.appendChild(confetti);
+      }
+      setTimeout(() => {
+        confettiContainer.innerHTML = '';
+      }, 6000);
+    }
+
+    function randomBlue() {
+      const blues = ['#00bfff', '#007acc', '#00aaff', '#0099ff'];
+      return blues[Math.floor(Math.random() * blues.length)];
+    }
+  </script>
+</body>
+</html>
+
